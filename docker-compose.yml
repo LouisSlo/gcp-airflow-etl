@@ -1,0 +1,23 @@
+services:
+  airflow-standalone:
+    image: apache/airflow:2.10.4-python3.11
+    container_name: gcp_airflow_etl
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__SECRET_KEY: "dev-local-secret-key"
+      GCP_PROJECT_ID: "${GCP_PROJECT_ID:-gcp-airflow-etl-demo}"
+      BQ_DATASET: "${BQ_DATASET:-raw_market_data}"
+      BQ_TABLE: "${BQ_TABLE:-nbp_fx_rates}"
+      BQ_LOCATION: "${BQ_LOCATION:-europe-central2}"
+      PYTHONPATH: "/opt/airflow"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./sql:/opt/airflow/sql
+      - ~/.config/gcloud:/home/airflow/.config/gcloud:ro
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "pip install --no-cache-dir pydantic requests google-cloud-bigquery &&
+               airflow standalone"

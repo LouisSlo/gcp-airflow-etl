@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# GCP credentials & local env
+*.json
+!.vscode/*.json
+.env
+
+# Airflow local artifacts
+airflow_home/
+*.db
+logs/
+standalone_admin_password.txt
